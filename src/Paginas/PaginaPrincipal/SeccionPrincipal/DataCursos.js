@@ -23,13 +23,13 @@ export const CURSO_FIREBASE = {
       titulo: "Configuración del proyecto",
       descripcion: "Creación del proyecto en la consola, SDK web y primera conexión desde el código.",
       duracion: "1:46:39",
-      ...youtube(null /* TODO: falta subir clase 02 */),
+      ...youtube("7kNNDKz6lkk"),
     },
     {
       titulo: "Authentication",
       descripcion: "Registro, inicio de sesión y manejo de usuarios con Firebase Auth.",
       duracion: "1:27:38",
-      ...youtube(null /* TODO: falta subir clase 03 */),
+      ...youtube("Mo-WoZmjsYE"),
     },
     {
       titulo: "Hosting",
