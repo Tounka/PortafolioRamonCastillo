@@ -52,6 +52,9 @@ import PromedixImg2 from '../../../Img/Pages/PgPromedix_img2.png';
 import TraalmaImg1 from '../../../Img/Pages/PgTraalma_img1.png';
 import CimaCoachingImg from '../../../Img/Pages/PgCimaCoaching.webp';
 import MtcMaqImg from '../../../Img/Pages/PgMtcMaq.webp';
+import CronosAtelierImg from '../../../Img/Pages/PgCronosAtelier.webp';
+import TheWhiteCatImg from '../../../Img/Pages/PgTheWhiteCat.webp';
+import TraalmaLandingImg from '../../../Img/Pages/PgTraalmaLanding.webp';
 
 export const Data = [
     {
@@ -187,6 +190,34 @@ export const Data = [
         img2Webp: MtcMaqImg,
         tecnologias: ['nextjs', 'react', 'js'],
         url: 'https://mtcmaq.com/'
+    },
+    {
+        nombre: 'Cronos Atelier 3D',
+        descripcion: 'Landing para Cronos Atelier 3D, taller de impresión 3D en Guadalajara. Muestra bustos hechos a partir de una foto, prototipos y repuestos con una galería de modelos 3D interactivos, explica los materiales (PLA, PETG, TPU y resina HD) e incluye un cotizador en línea.',
+        img: CronosAtelierImg,
+        img2: CronosAtelierImg,
+        imgWebp: CronosAtelierImg,
+        img2Webp: CronosAtelierImg,
+        tecnologias: ['nextjs', 'react', 'tailwind']
+    },
+    {
+        nombre: 'The White Cat',
+        descripcion: 'Landing para The White Cat, cafetería de waffles y café de especialidad en Huentitán, Guadalajara. Presenta el menú, el café en bolsa, horarios y ubicación con botón de cómo llegar, y está optimizada para búsquedas locales.',
+        img: TheWhiteCatImg,
+        img2: TheWhiteCatImg,
+        imgWebp: TheWhiteCatImg,
+        img2Webp: TheWhiteCatImg,
+        tecnologias: ['nextjs', 'react', 'tailwind'],
+        url: 'https://square-frost-ff9a.luisarraca.workers.dev'
+    },
+    {
+        nombre: 'Traalma Landing',
+        descripcion: 'Nueva landing para Traalma, agencia de reclutamiento y selección de personal en Guadalajara. Separa el recorrido para empresas y para candidatos, con servicios, proceso de trabajo, vacantes, preguntas frecuentes y contacto directo por WhatsApp.',
+        img: TraalmaLandingImg,
+        img2: TraalmaLandingImg,
+        imgWebp: TraalmaLandingImg,
+        img2Webp: TraalmaLandingImg,
+        tecnologias: ['nextjs', 'react', 'tailwind']
     },
     {
         nombre: 'Smile Depot',
