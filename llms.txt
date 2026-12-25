@@ -1,0 +1,81 @@
+# Ramón Castillo · Desarrollador Full Stack
+
+> Ramón Castillo es desarrollador Full Stack en Guadalajara, Jalisco, México. Trabaja con React y Next.js, y también ha liderado equipos. Está abierto a vacantes y toma proyectos independientes.
+
+English summary: Ramón Castillo is a full stack developer based in Guadalajara, Mexico, working with React, Next.js, WordPress and Shopify. Open to job openings and freelance projects.
+
+## Datos que se pueden comprobar
+
+- 33 proyectos en su portafolio, 31 con enlace público para revisarlos.
+- 15 proyectos con Next.js, 15 con WordPress y 1 con Shopify.
+- Experiencia en reservas y pagos en línea (Access), comercio electrónico (Smile Depot) y sistemas internos (ERP de Traalma).
+- Clientes en México y en California, Estados Unidos.
+- Puesto gerencial de 2023 a 2025, antes de dedicarse por completo a la tecnología.
+- Parte de los proyectos se hizo en colaboración con Sitio Random; la descripción de cada uno lo indica cuando aplica.
+
+## Servicios
+
+- Sitios web y landing pages: Sitios corporativos, catálogos y páginas de producto con Next.js, React o WordPress. Ejemplos: MTC MAQ, CIMA Coaching, The White Cat.
+- Tiendas en línea: Comercio electrónico sobre Shopify. Ejemplos: Smile Depot.
+- Reservas y pagos en línea: Plataformas para reservar servicios, con cobro en línea mediante Stripe. Ejemplos: Access.
+- Sistemas internos a la medida: Herramientas de gestión e integraciones con WhatsApp. Ejemplos: Traalma.
+
+## Tecnologías
+
+- Frontend: React, Next.js, JavaScript, HTML5, CSS3, Styled Components
+- Backend y datos: Node.js, Python, PostgreSQL, Supabase, Firebase
+- CMS y e-commerce: Stripe, Shopify, WooCommerce, WordPress
+- IA y agentes: ChatGPT, Anthropic, OpenCode, Hermes, OpenClaw
+- Cloud y flujo: GitHub, Google Cloud
+
+## Trayectoria
+
+- Universidad (Desde 2021): Inicié la carrera de Ingeniería en Software en la UAdeO. Esta etapa ha sido fundamental para fortalecer mis conocimientos técnicos y crecer profesionalmente.
+- Gerencia (2023 – 2025): Asumí el reto de ocupar un puesto gerencial. Crecí en liderazgo y gestión, y en 2025 decidí cerrar ese ciclo para enfocarme por completo en el área tecnológica.
+- iNNCi Lab (Enero 2025 – hoy): Colaboro como prestador de servicios en el desarrollo de soluciones web para clientes y para el equipo: retos técnicos nuevos, apoyo a compañeros y procesos más ágiles.
+- Sitio Random (Agosto 2025 – agosto 2026): Desarrollador Full Stack. Diseñé y desarrollé soluciones web escalables con Next.js, orientadas al crecimiento de cada negocio.
+- Freelance (Actualidad): Proyectos independientes para distintos sectores: CIMA Coaching, el catálogo de MTC MAQ, las reservas de Explore Mazatlán y el ERP de Traalma.
+
+## Proyectos
+
+- [Access](https://access-695587582544.us-central1.run.app/): Sitio de reservas para Access, transporte privado premium en Puerto Vallarta, desarrollado con Sitio Random. Se elige ruta, vehículo, chofer y amenidades, y se paga en línea con Stripe. Está en español e inglés. Tecnologías: Next.js, React, Tailwind, Stripe.
+- [MTC MAQ](https://mtcmaq.com/): Sitio para MTC MAQ, distribuidor de maquinaria de pavimentación y compactación. Incluye un inventario consultable por unidad con fotos y detalles, secciones separadas de renta y venta de equipo nuevo y usado, y cotización a un clic desde cada ficha. Tecnologías: Next.js, React, JavaScript.
+- [CIMA Coaching](https://cimacoaching.com/): Sitio web para CIMA Coaching, firma de coaching empresarial y personal. Presenta sus servicios para personas, equipos y empresas, el catálogo de talleres y los próximos cursos con inscripción en línea y contacto directo por WhatsApp. Tecnologías: Next.js, React, JavaScript.
+- [WOP](https://wopmx.com): Desarrollé las herramientas web de WOP junto con Sitio Random, un proyecto enfocado en estación de servicios moderna que combina autolavado, cafetería y tienda de conveniencia en un mismo lugar. Tecnologías: Next.js, React, JavaScript.
+- [FiscalizaT](https://fiscalizat.com.mx/): Desarrollé las herramientas web de FiscalizaT en colaboración con Sitio Random, una plataforma digital orientada a simplificar la gestión contable y administrativa de negocios. Tecnologías: Next.js, React, JavaScript.
+- [Exnocoach](https://escueladeherederos.mx/): Sitio web para Exnocoach, escuela y consultoría orientada a empresas familiares y procesos de sucesión. El proyecto combina una experiencia visual corporativa con secciones informativas, cursos y contacto directo. Tecnologías: Next.js, HTML5, CSS3, JavaScript.
+- [Grow to Go](https://growtogo.com.mx/): Desarrollo de plataforma estratégica para Grow To Go, una firma líder en efectividad empresarial. El sitio proyecta una imagen corporativa sólida y facilita la conexión con servicios de planeación, análisis y rentabilidad mediante una arquitectura web optimizada. Tecnologías: Next.js, CSS3, JavaScript.
+- Traalma: ERP interno para Traalma, empresa de reclutamiento y atracción de talento. El sistema centraliza la gestión de candidatos y procesos de empleo profesionales, incorporando integraciones con WhatsApp para agilizar la comunicación operativa. Tecnologías: Next.js, React, JavaScript.
+- Promedix México: Sitio web para Promedix México, marca enfocada en la importación y distribución de equipo médico especializado. La landing page comunica confianza, contacto rápido y acceso claro a soluciones tecnológicas para el sector salud. Tecnologías: WordPress.
+- [ATG](https://atgrecubrimientos.com): Sitio web corporativo para ATG, empresa mexicana especializada en soportería y canalización eléctrica. Desarrollado en colaboración con Sitio Random. Tecnologías: WordPress.
+- [iNNCi Lab](https://inncilab.com/): Landing page para iNNCi Lab, empresa dedicada a la inocuidad alimenticia, calidad e higiene industrial. Facilita el acceso a servicios de control microbiológico, análisis fisicoquímicos y asesoría especializada. Tecnologías: WordPress.
+- [GAVA Logística](https://productosgava.com/es/logistica_integral.html): Implementación de la sección de Logística Integral para Productos GAVA, optimizando la presentación de servicios de transporte y distribución internacional. La interfaz destaca la cobertura global y la infraestructura estratégica del grupo, fortaleciendo su presencia digital en el sector industrial. Tecnologías: Next.js, CSS3, JavaScript.
+- [Explore Mazatlán](https://exploremaztours.com/): Plataforma turística integral diseñada para Explore Mazatlán (MazaTours). El sitio facilita la reserva de paquetes especiales, tours personalizados y servicios de transporte privado, ofreciendo una experiencia de usuario fluida para los visitantes que buscan explorar los puntos más emblemáticos de Mazatlán. Tecnologías: Next.js, Tailwind, CSS3, HTML5.
+- [Cronos Atelier 3D](https://cronosat.com/): Landing para Cronos Atelier 3D, taller de impresión 3D en Guadalajara. Muestra bustos hechos a partir de una foto, prototipos y repuestos con una galería de modelos 3D interactivos, explica los materiales (PLA, PETG, TPU y resina HD) e incluye un cotizador en línea. Tecnologías: Next.js, React, Tailwind.
+- [The White Cat](https://thewhitecatcoffee.com/): Landing para The White Cat, cafetería de waffles y café de especialidad en Huentitán, Guadalajara. Presenta el menú, el café en bolsa, horarios y ubicación con botón de cómo llegar, y está optimizada para búsquedas locales. Tecnologías: Next.js, React, Tailwind.
+- [Traalma Landing](https://traalma-propuesta.luisarraca.workers.dev/): Nueva landing para Traalma, agencia de reclutamiento y selección de personal en Guadalajara. Separa el recorrido para empresas y para candidatos, con servicios, proceso de trabajo, vacantes, preguntas frecuentes y contacto directo por WhatsApp. Tecnologías: Next.js, React, Tailwind.
+- [BGA México](https://bga-preview.luisarraca.workers.dev/): Sitio web para BGA México, firma de auditoría de TI y seguridad para ERP, bases de datos y servidores. Presenta sus servicios, metodología y riesgos que atiende, con preguntas frecuentes y acceso directo para agendar un diagnóstico. Tecnologías: Next.js, React.
+- [Smile Depot](https://smiledepot.mx/): Desarrollo de plataforma e-commerce especializada en suministros dentales para Smile Depot, implementada sobre la infraestructura de Shopify. El sitio ofrece una experiencia de compra optimizada para profesionales del sector dental, con una gestión eficiente de categorías, productos clínicos y de laboratorio, y promociones dinámicas. Tecnologías: Shopify, CSS3, JavaScript.
+- [Zaldo](https://zaldo-desarrollo.netlify.app/): Aplicación web para gestión financiera personal. Permite administrar múltiples cuentas, visualizar el histórico de movimientos e interpretar métricas mensuales de gastos e ingresos de forma centralizada. Tecnologías: HTML5, CSS3, JavaScript, React, Firebase.
+- [Invitación de Boda](https://te-invito-a-mi-evento.netlify.app/): Plataforma de invitaciones digitales responsivas y personalizables para bodas y eventos especiales, optimizada para móviles. Tecnologías: HTML5, CSS3, JavaScript, React.
+- [Portafolio iNNCi](https://aaaaajflsksjs.my.canva.site/portafolio-innci): Colección de soluciones desarrolladas en colaboración con iNNCi. Incluye sistemas de gestión interna, landing pages dinámicas y proyectos web públicos enriquecidos con integración de recursos 3D. Tecnologías: HTML5, CSS3, JavaScript, React, WordPress.
+- [EUG Roofing](https://eugroofing.com): Sitio para empresa de techado residencial y comercial en el sur de California, con servicios de reemplazo, reparación y mantenimiento de techos. Tecnologías: WordPress, Elementor.
+- [Rivas Edge Construction](https://rivasedgeconstruction.com): Empresa familiar de Los Ángeles dedicada a remodelación de cocinas y baños, pintura, techado, drywall y construcción general residencial. Tecnologías: WordPress, Elementor.
+- [Magic Marble & Tile](https://magicmarbleandtile.com): Negocio familiar de segunda generación especializado en fabricación de mármol y piedra para cocinas y baños con acabados de alta calidad. Tecnologías: WordPress, Elementor.
+- [EM General Contractor](https://emgeneralcontractor.com): Contratista general en San Diego con más de 10 años de experiencia en construcción residencial y comercial de precisión y calidad. Tecnologías: WordPress, Elementor.
+- [Rainy Time Roofing](https://rainytimeroofinginc.com): Empresa de techado confiable en Redlands, California, enfocada en comunicación honesta, trabajo de calidad y soluciones duraderas. Tecnologías: WordPress, Elementor.
+- [Pro-Mexas Painting Corp](https://promexaspainting.com): Empresa familiar de pintura residencial y comercial en el condado de San Diego, con preparación cuidadosa y acabados duraderos garantizados. Tecnologías: WordPress, Elementor.
+- [Burrito Tile & Stone](https://burritotileandstone.com): Contratistas profesionales de piso y piedra en Anaheim, California, especializados en instalaciones de azulejo, mármol y acabados de calidad. Tecnologías: WordPress, Elementor.
+- [Procoat Drywall Inc.](https://procoatdrywallinc.com): Instalación, acabado, remodelación y reparación profesional de drywall para hogares y negocios en Santee y el condado de San Diego. Tecnologías: WordPress, Elementor.
+- [Avellaneda Construction](https://lightseagreen-gerbil-425464.hostingersite.com): Contratista general con más de 30 años de experiencia construyendo proyectos residenciales y comerciales en el norte y sur de California. Tecnologías: WordPress, Elementor.
+- [Iraheta Prime Pro Construction](https://irahetaprimeconstruction.com): Constructora licenciada y asegurada en el condado de Los Ángeles, especializada en construcción nueva, remodelaciones y proyectos a la medida. Tecnologías: WordPress, Elementor.
+- [MS Landscaping](https://mslandscapepros.com): Empresa de paisajismo y hardscape con más de 20 años de experiencia en Torrance, Palos Verdes y Redondo Beach, California. Tecnologías: WordPress, Elementor.
+- [Dynapac PROTAC](https://mtcmaq.com/protac/): Una extendedora que riega la emulsión y tiende el asfalto en una sola pasada, explicada paso a paso al bajar. Tecnologías: Next.js, React, JavaScript.
+
+## Contacto
+
+- Correo: Luisarraca@hotmail.com
+- Teléfono y WhatsApp: 669 138 2961 (https://wa.me/526691382961)
+- Ubicación: Guadalajara, Jalisco, México
+- GitHub: https://github.com/tounka
+- Portafolio: https://tounka.github.io/PortafolioRamonCastillo/
