@@ -1,30 +1,39 @@
 {
-  "name": "portafolio_v2_react",
+  "name": "portafolio-ramon-castillo",
   "version": "1.0.0",
   "private": true,
+  "description": "Portafolio de Ramón Castillo, desarrollador Full Stack",
+  "author": "Ramón Castillo",
   "homepage": "https://tounka.github.io/PortafolioRamonCastillo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tounka/PortafolioRamonCastillo.git"
+  },
+  "scripts": {
+    "start": "bunx --bun vite",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview",
+    "format": "prettier --write src",
+    "predeploy": "bun run build && bun -e \"require('node:fs').rmSync('dist/cursos',{recursive:true,force:true})\"",
+    "deploy": "bunx gh-pages -d dist --repo https://github.com/tounka/PortafolioRamonCastillo.git"
+  },
+  "prettier": {
+    "printWidth": 110
+  },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
-    "clipboard-copy": "^4.0.1",
     "framer-motion": "^12.43.0",
     "gsap": "^3.15.0",
     "ogl": "^1.0.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.2.1",
+    "react-icons": "5.2.1",
     "styled-components": "^6.1.11"
   },
-  "scripts": {
-    "start": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "predeploy": "npm run build && node -e \"require('fs').rmSync('dist/cursos',{recursive:true,force:true})\"",
-    "deploy": "gh-pages -d dist --repo https://github.com/tounka/PortafolioRamonCastillo.git"
-  },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.1.4",
-    "ffmpeg-static": "^5.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "gh-pages": "^6.3.0",
-    "vite": "^7.3.1"
+    "vite": "^8.4.4",
+    "prettier": "^3.6.2"
   }
 }

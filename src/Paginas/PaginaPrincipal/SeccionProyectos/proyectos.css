@@ -1,0 +1,327 @@
+/* Proyectos: una pantalla por destacado y mosaico al final */
+
+.vista .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 3dvh;
+}
+.vista .filtros button {
+  min-height: 36px;
+  font-size: 15px;
+  color: var(--m);
+  border-bottom: 2px solid transparent;
+}
+.vista .filtros button:hover {
+  color: var(--w);
+}
+.vista .filtros .on {
+  color: var(--w);
+  border-color: var(--y);
+}
+.vista .pro h3 {
+  font-size: 24px;
+}
+.vista .pro h2 {
+  font-size: clamp(32px, 3.4vw, 52px);
+}
+.vista .pro .filtros {
+  margin: 14px 0 3dvh;
+  gap: 6px 26px;
+}
+.vista .pro .filtros em {
+  color: var(--y);
+  margin-left: 4px;
+}
+.vista .mos {
+  columns: 3;
+  column-gap: 18px;
+}
+.vista .mos .ficha {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 26px;
+}
+.vista .mos img {
+  width: 100%;
+  border-radius: 6px;
+  transition: opacity 0.2s;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: top;
+}
+.vista .mos .ficha:hover img {
+  opacity: 0.8;
+}
+.vista .mos b {
+  display: block;
+  font-weight: 400;
+  margin-top: 10px;
+  font-size: 17px;
+}
+.vista .mos span {
+  color: var(--m);
+  font-size: 14px;
+}
+.vista .pro {
+  overflow-y: auto;
+  --arr: 0px;
+  padding: 0;
+  overflow: hidden;
+  background: #0b0c10;
+  overscroll-behavior: none;
+}
+.vista .pro > h2 {
+  position: absolute;
+  z-index: 3;
+  left: 6vw;
+  top: 34px;
+  font-size: clamp(26px, 2.6vw, 40px);
+  transition: opacity 0.3s;
+}
+.vista .pro.fin > h2 {
+  opacity: 0;
+}
+.vista .pista {
+  position: absolute;
+  inset: 0;
+}
+.vista .pane {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--d) * 100% + var(--arr)));
+  transition:
+    transform 0.85s var(--suave),
+    visibility 0s 0.85s;
+  visibility: hidden;
+}
+.vista .pane.on,
+.vista .arrastra .pane {
+  visibility: visible;
+  transition: transform 0.85s var(--suave);
+}
+.vista .arrastra .pane,
+.vista .arrastra .pane * {
+  transition: none !important;
+}
+.vista .lap {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  gap: 3vw;
+  padding: 90px 6vw 76px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.vista .arrastra .lap {
+  cursor: grabbing;
+}
+.vista .arrastra .lap:not(.on) video {
+  transform: rotate(calc(var(--d) * 4deg)) scale(0.9);
+}
+.vista .arrastra .lap > div > * {
+  opacity: 1;
+  transform: none;
+}
+.vista .lap video {
+  display: block;
+  justify-self: center;
+  width: min(100%, calc((100dvh - 170px) * 1.6));
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  pointer-events: none;
+  mask:
+    linear-gradient(90deg, transparent, #000 6% 94%, transparent),
+    linear-gradient(transparent, #000 6% 94%, transparent);
+  mask-composite: intersect;
+  transform: translateX(calc(var(--d) * 34%)) rotate(calc(var(--d) * 9deg))
+    scale(calc(1 - 0.3 * var(--d) * var(--d)));
+  transition: transform 1s var(--suave);
+}
+.vista .lap > div > * {
+  opacity: 0;
+  transform: translateX(calc(var(--d) * 90px));
+  transition:
+    opacity 0.4s,
+    transform 0.8s var(--suave);
+}
+.vista .lap.on > div > * {
+  opacity: 1;
+  transform: none;
+}
+.vista .lap.on > div > :nth-child(1) {
+  transition-delay: 0.16s;
+}
+.vista .lap.on > div > :nth-child(2) {
+  transition-delay: 0.23s;
+}
+.vista .lap.on > div > :nth-child(3) {
+  transition-delay: 0.3s;
+}
+.vista .lap.on > div > :nth-child(4) {
+  transition-delay: 0.36s;
+}
+.vista .lap h3 {
+  font-size: clamp(30px, 3.8vw, 60px);
+}
+.vista .lap p {
+  line-height: 1.6;
+  margin: 14px 0;
+  max-width: 46ch;
+}
+.vista .lap .btn {
+  margin-top: 6px;
+  transition:
+    background-color 0.18s,
+    opacity 0.4s,
+    transform 0.8s var(--suave);
+}
+.vista .todos {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 100px 6vw 90px;
+}
+.vista .pro .mas {
+  font-size: clamp(28px, 3.2vw, 50px);
+  margin: 0;
+}
+.vista .pro .mos .ficha {
+  animation: vista-sube 0.5s var(--suave) backwards;
+  animation-delay: calc(var(--j) * 50ms);
+}
+.vista .pro .mos .ficha:hover img {
+  opacity: 1;
+  scale: 1.02;
+}
+.vista .pro .mos img {
+  transition: scale 0.4s var(--suave);
+}
+.vista .pasos {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: flex;
+  padding: 0 8px;
+  border-radius: 12px;
+}
+.vista .pro.fin .pasos {
+  background: rgba(11, 12, 16, 0.88);
+}
+.vista .pasos button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.vista .pasos i {
+  width: 13px;
+  height: 13px;
+  rotate: 45deg;
+  border-radius: 3px;
+  border: 2px solid var(--y);
+  transition:
+    background-color 0.3s,
+    scale 0.4s var(--suave);
+}
+.vista .pasos .on i {
+  background: var(--y);
+  scale: 1.4;
+}
+@keyframes vista-sube {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@media (max-width: 768px) {
+  .vista .filtros button {
+    flex: none;
+    min-height: 42px;
+  }
+  .vista .mos {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .vista .mos b {
+    font-size: 14.5px;
+  }
+  .vista .mos span {
+    font-size: 12.5px;
+  }
+  .vista .pro {
+    padding: 0;
+    text-align: center;
+  }
+  .vista .pro > h2 {
+    left: 0;
+    right: 0;
+    top: 78px;
+    font-size: 24px;
+    color: var(--m);
+  }
+  .vista .lap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.4dvh;
+    padding: 112px 18px 66px;
+  }
+  .vista .lap video {
+    width: min(100vw, calc(36dvh * 1.6));
+    flex: none;
+  }
+  .vista .lap h3 {
+    font-size: 31px;
+  }
+  .vista .lap p {
+    max-width: 38ch;
+    margin: 1.3dvh auto;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .vista .lap .chips {
+    justify-content: center;
+  }
+  .vista .pro .mas {
+    font-size: 30px;
+  }
+  .vista .todos {
+    padding: 88px 16px 80px;
+  }
+  .vista .pro .filtros {
+    overflow-x: auto;
+    margin: 8px -16px 18px;
+    scrollbar-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: 0;
+    padding: 0;
+    gap: 0 20px;
+  }
+  .vista .pasos {
+    bottom: 10px;
+  }
+}
+@media (max-width: 768px) and (max-height: 720px) {
+  .vista .pro > h2 {
+    display: none;
+  }
+  .vista .lap {
+    padding: 78px 18px 56px;
+    gap: 4px;
+  }
+  .vista .lap video {
+    width: calc(33dvh * 1.6);
+  }
+  .vista .lap h3 {
+    font-size: 27px;
+  }
+  .vista .lap p {
+    font-size: 14px;
+    margin: 7px auto;
+    line-height: 1.45;
+  }
+}

@@ -1,0 +1,247 @@
+/* Base común de Tecnologías, Mi historia, Proyectos y Contacto. Todo vive dentro de .vista */
+
+.vista {
+  --y: #fcb71c;
+  --yl: #ffe08a;
+  --w: #fffaf0;
+  --m: #b3aea2;
+  --bg: #050608;
+  --s1: #0e1014;
+  --s2: #171a20;
+  --linea: #2a2d34;
+  --disp: "Paytone One", "Poppins", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+  color: var(--w);
+  background: var(--bg);
+  font-family: Poppins, sans-serif;
+  text-align: left;
+  scrollbar-color: var(--linea) transparent;
+}
+.vista > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.vista:not(.activa) *,
+.vista:not(.activa) *::before,
+.vista:not(.activa) *::after {
+  animation: none !important;
+}
+.vista h1,
+.vista h2,
+.vista h3,
+.vista p,
+.vista ul,
+.vista ol,
+.vista dl,
+.vista dd,
+.vista figure,
+.vista fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: 400;
+}
+.vista ul,
+.vista ol {
+  list-style: none;
+}
+.vista button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.vista a {
+  color: inherit;
+  text-decoration: none;
+}
+.vista img {
+  display: block;
+}
+.vista em,
+.vista i {
+  font-style: normal;
+}
+.vista svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+.vista :focus-visible {
+  outline: 2px solid var(--yl);
+  outline-offset: 3px;
+}
+.vista h2,
+.vista h3 {
+  font-family: var(--disp);
+  text-wrap: balance;
+}
+.vista h2 {
+  font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1.04;
+}
+.vista .sub {
+  color: var(--m);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.55;
+  margin-top: 12px;
+  max-width: 34ch;
+}
+.vista .ico {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  flex: none;
+  display: block;
+}
+.vista .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: var(--y);
+  color: #111;
+  font-size: 15px;
+  transition: background-color 0.18s;
+}
+.vista .btn:hover {
+  background: var(--yl);
+}
+.vista .btn.sec {
+  background: transparent;
+  color: var(--w);
+  box-shadow: inset 0 0 0 1.5px var(--y);
+}
+.vista .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--yl);
+  font-size: 14px;
+}
+.vista .volver > * {
+  position: relative;
+}
+.vista .volver {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 20;
+  width: 84px;
+  height: 84px;
+  font-size: 22px;
+  color: #111;
+}
+.vista .volver::before {
+  content: "";
+  position: absolute;
+  inset: 14.65%;
+  rotate: 45deg;
+  border-radius: 14%;
+  border: 1.5px solid var(--y);
+  transition:
+    background-color 0.18s,
+    border-color 0.18s;
+  background: var(--y);
+}
+.vista .volver:hover::before {
+  border-color: var(--yl);
+  background: var(--yl);
+}
+.vista .v-der {
+  right: 20px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.vista .v-izq {
+  left: 20px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.vista .v-arr {
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+}
+.vista .v-aba {
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+}
+.vista .cmd {
+  font-size: clamp(16px, 1.5vw, 22px);
+  margin-bottom: 4dvh;
+}
+.vista .cmd span {
+  color: #a9dc8a;
+  margin-right: 10px;
+}
+.vista .btn svg {
+  font-size: 0.85em;
+  flex: none;
+}
+.vista .pulso {
+  opacity: 0;
+  stroke-dasharray: 0.05 1;
+}
+@keyframes vista-entra {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes vista-traza {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vista-corre {
+  from {
+    stroke-dashoffset: 0.05;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@media (max-width: 768px) {
+  .vista .volver {
+    width: 68px;
+    height: 68px;
+    font-size: 18px;
+  }
+  .vista .v-der {
+    top: 10px;
+    right: 10px;
+    translate: none;
+  }
+  .vista .v-izq {
+    top: 10px;
+    left: 10px;
+    translate: none;
+  }
+  .vista .v-arr {
+    top: 8px;
+  }
+  .vista .v-aba {
+    bottom: 8px;
+  }
+  .vista h2 {
+    font-size: 34px;
+  }
+  .vista .cmd span {
+    display: block;
+  }
+}

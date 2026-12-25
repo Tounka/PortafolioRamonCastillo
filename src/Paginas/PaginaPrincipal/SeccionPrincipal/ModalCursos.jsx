@@ -5,8 +5,7 @@ import { CURSO_FIREBASE } from "./DataCursos";
 
 const CLAVE_PROGRESO = "cursos:firebase:vistas";
 
-const aSegundos = (duracion) =>
-  duracion.split(":").reduce((total, parte) => total * 60 + Number(parte), 0);
+const aSegundos = (duracion) => duracion.split(":").reduce((total, parte) => total * 60 + Number(parte), 0);
 
 const formatearTotal = (segundos) => {
   const horas = Math.floor(segundos / 3600);
@@ -44,7 +43,7 @@ const Fondo = styled.div`
   align-items: center;
   justify-content: center;
   padding: clamp(0px, 3vw, 40px);
-  background: rgba(0, 0, 0, .85);
+  background: rgba(0, 0, 0, 0.85);
   font-family: "Baloo 2", sans-serif;
   color: var(--white);
 `;
@@ -98,7 +97,9 @@ const BotonTexto = styled.button`
   border-radius: 6px;
   background: transparent;
   color: var(--white);
-  font: 600 14px "Baloo 2", sans-serif;
+  font:
+    600 14px "Baloo 2",
+    sans-serif;
   cursor: pointer;
 
   &:hover:not(:disabled) {
@@ -106,7 +107,7 @@ const BotonTexto = styled.button`
   }
 
   &:disabled {
-    opacity: .35;
+    opacity: 0.35;
     cursor: default;
   }
 
@@ -298,10 +299,7 @@ const ItemClase = styled.button`
   }
 `;
 
-const totalSegundos = CURSO_FIREBASE.clases.reduce(
-  (total, clase) => total + aSegundos(clase.duracion),
-  0,
-);
+const totalSegundos = CURSO_FIREBASE.clases.reduce((total, clase) => total + aSegundos(clase.duracion), 0);
 
 export const ModalCursos = ({ abierto, alCerrar }) => {
   const { clases } = CURSO_FIREBASE;

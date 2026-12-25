@@ -1,0 +1,226 @@
+/* Contacto: la rama que se une a tu equipo */
+
+.vista .acc {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.vista .otros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  font-size: 15px;
+  color: var(--m);
+}
+.vista .otros a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.vista .otros a:hover {
+  color: var(--yl);
+}
+.vista .con {
+  --centro: 23dvh;
+  background: #08090c;
+}
+.vista .hilo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--centro) * 2);
+}
+.vista .hilo path {
+  fill: none;
+  stroke: var(--y);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  animation: vista-traza 1.6s var(--suave);
+}
+.vista .hilo .equipo {
+  stroke: #4a4d55;
+}
+.vista .hilo .pulso {
+  opacity: 1;
+  stroke: #fff;
+  stroke-dasharray: 0.04 1;
+  animation: vista-corre 5s linear 1.4s infinite;
+}
+.vista .et {
+  position: absolute;
+  left: 5vw;
+  font: 15px var(--mono);
+}
+.vista .e1 {
+  top: calc(var(--centro) * 0.39 - 30px);
+  color: var(--y);
+}
+.vista .e2 {
+  top: calc(var(--centro) + 12px);
+  color: var(--m);
+}
+.vista .nodo {
+  position: absolute;
+  left: 50%;
+  top: var(--centro);
+  width: calc(var(--centro) * 1.9);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.vista .rfoto {
+  position: absolute;
+  inset: 14.65%;
+  rotate: 45deg;
+  overflow: hidden;
+  border-radius: 12%;
+  box-shadow: 0 0 0 4px var(--y);
+  background: #8fa3bd;
+  animation: vista-brota 0.8s var(--suave) 0.9s backwards;
+}
+.vista .rfoto div {
+  position: absolute;
+  inset: -20.8%;
+  rotate: -45deg;
+}
+.vista .rfoto img {
+  position: absolute;
+  max-width: none;
+  height: 122%;
+  width: auto;
+  left: 50%;
+  top: -1%;
+  translate: -51.8% 0;
+}
+.vista .nodo i {
+  position: absolute;
+  inset: 14.65%;
+  rotate: 45deg;
+  border-radius: 12%;
+  border: 3px solid var(--y);
+  animation: vista-onda 2.8s ease-out 1.6s infinite backwards;
+}
+.vista .con .txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--centro) * 2 + 1dvh);
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.vista .con .cmd {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 17px;
+  color: var(--m);
+}
+.vista .con .cmd span {
+  color: #a9dc8a;
+  margin: 0;
+}
+.vista .con h2 {
+  font-size: min(5.4vw, 9.4dvh);
+}
+.vista .con .sub {
+  max-width: 56ch;
+  margin-top: 10px;
+}
+.vista .con .acc {
+  margin: 2.6dvh 0 1.4dvh;
+}
+.vista .con .acc svg {
+  font-size: 1.25em;
+}
+.vista .con .otros {
+  justify-content: center;
+}
+.vista .con .otros > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.vista .con .otros button:hover {
+  color: var(--yl);
+}
+.vista .con .otros svg {
+  color: var(--y);
+  font-size: 17px;
+}
+@keyframes vista-brota {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes vista-onda {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.3;
+    opacity: 0;
+  }
+}
+@media (max-width: 768px) {
+  .vista .con {
+    --centro: 19dvh;
+  }
+  .vista .con .cmd span {
+    display: inline;
+  }
+  .vista .et {
+    display: none;
+  }
+  .vista .con .cmd {
+    font-size: 14px;
+  }
+  .vista .con h2 {
+    font-size: min(8.2vw, 5dvh);
+  }
+  .vista .con .sub {
+    font-size: 15px;
+    max-width: 36ch;
+  }
+  .vista .con .acc {
+    width: 100%;
+    gap: 10px;
+  }
+  .vista .con .acc .btn {
+    flex: 1 1 100%;
+  }
+  .vista .con .otros {
+    font-size: 14px;
+    gap: 0 20px;
+  }
+  .vista .con .otros > * {
+    min-height: 38px;
+  }
+}
+@media (max-width: 768px) and (max-height: 720px) {
+  .vista .con {
+    --centro: 13.6dvh;
+  }
+  .vista .con .sub {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .vista .con .cmd {
+    margin-bottom: 4px;
+  }
+  .vista .con .acc {
+    margin: 10px 0 4px;
+    gap: 8px;
+  }
+  .vista .con .otros > * {
+    min-height: 32px;
+  }
+}

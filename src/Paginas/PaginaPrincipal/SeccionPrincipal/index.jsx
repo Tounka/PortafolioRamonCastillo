@@ -1,27 +1,22 @@
-import styled from "styled-components"
-import { SeccionPrincipalUx } from "./SeccionPrincipalUx"
-import { ModalCursos } from "./ModalCursos"
-import { ContenedorPrincipal } from "../../Display"
-import { useCallback, useContext, useState } from "react"
-import { ContextoGeneral } from "../ContextoGeneral"
+import styled from "styled-components";
+import { SeccionPrincipalUx } from "./SeccionPrincipalUx";
+import { ModalCursos } from "./ModalCursos";
+import { Seccion } from "../../Display";
+import { useCallback, useState } from "react";
+import { useSeccionActiva } from "../ContextoGeneral";
 
-const ContenedorSeccionPrincipal = styled(ContenedorPrincipal)`
-  position: relative;
-  opacity: ${props => (props.activa ? 1 : 0)};
-  pointer-events: ${props => (props.activa ? "auto" : "none")};
-  transition: opacity 0.6s ease;
+const ContenedorSeccionPrincipal = styled(Seccion)`
   will-change: opacity;
-  overflow: hidden;
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none; /* no bloquear clicks */
-    box-shadow: inset 0px 0px 65px 32px rgba(0,0,0,0.75);
+    box-shadow: inset 0px 0px 65px 32px rgba(0, 0, 0, 0.75);
     z-index: 2; /* encima del contenido */
   }
-`
+`;
 
 /* Va fuera de SeccionPrincipalUx para quedar por encima de la viñeta (::before) */
 const BotonCursos = styled.button`
@@ -34,9 +29,11 @@ const BotonCursos = styled.button`
   border-radius: 6px;
   background: var(--AmarilloEspecial);
   color: #111;
-  font: 700 15px "Baloo 2", sans-serif;
+  font:
+    700 15px "Baloo 2",
+    sans-serif;
   cursor: pointer;
-  transition: background-color .15s ease;
+  transition: background-color 0.15s ease;
 
   &:hover {
     background: #e5a50f;
@@ -51,23 +48,20 @@ const BotonCursos = styled.button`
     padding: 7px 16px;
     font-size: 14px;
   }
-`
+`;
 
 export const SeccionPrincipal = () => {
-  const { seccionSeleccionada } = useContext(ContextoGeneral)
-  const [cursosAbiertos, setCursosAbiertos] = useState(false)
-  const cerrarCursos = useCallback(() => setCursosAbiertos(false), [])
+  const activa = useSeccionActiva("main");
+  const [cursosAbiertos, setCursosAbiertos] = useState(false);
+  const cerrarCursos = useCallback(() => setCursosAbiertos(false), []);
 
   return (
-    <ContenedorSeccionPrincipal
-      id="main"
-      activa={seccionSeleccionada === "main"}
-    >
+    <ContenedorSeccionPrincipal id="main" $activa={activa}>
       <SeccionPrincipalUx />
       <BotonCursos type="button" onClick={() => setCursosAbiertos(true)}>
         Ver cursos
       </BotonCursos>
       <ModalCursos abierto={cursosAbiertos} alCerrar={cerrarCursos} />
     </ContenedorSeccionPrincipal>
-  )
-}
+  );
+};

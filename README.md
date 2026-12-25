@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Portafolio de Ramón Castillo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portafolio personal hecho con React y Vite. En lugar de bajar por una página, se recorre como un mapa: el menú de rombos está en el centro y cada sección queda en una dirección.
 
-## Available Scripts
+**[Ver el sitio](https://tounka.github.io/PortafolioRamonCastillo/)**
 
-In the project directory, you can run:
+```
+                Contacto
+                   │
+Tecnologías ──── Inicio ──── Mi historia
+                   │
+                Proyectos
+```
 
-### `npm start`
+## Qué incluye
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Inicio:** menú de rombos y retrato con efecto de tramado en WebGL.
+- **Tecnologías:** capas isométricas que se recorren solas, de la interfaz a la nube.
+- **Mi historia:** mi trayectoria dibujada como ramas de Git en un SVG generado con datos.
+- **Proyectos:** tres destacados con video, uno por pantalla, y un mosaico con filtros.
+- **Contacto:** WhatsApp, correo y redes.
+- **Cursos:** reproductor con temario y avance guardado en el navegador.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Se puede usar con ratón, rueda, dedo o flechas del teclado. Cada sección tiene su propio enlace (`#proyectos`, `#timeline`…) y funciona con el botón de regresar del navegador.
 
-### `npm test`
+## Tecnologías
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React 18, Vite, styled-components, CSS, GSAP, Framer Motion y OGL (WebGL). Se publica en GitHub Pages.
 
-### `npm run build`
+## Correrlo en local
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Necesitas [Bun](https://bun.sh).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+bun install
+bun run start     # http://localhost:3001
+bun run build     # genera dist/
+bun run deploy    # compila y publica en GitHub Pages
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Estructura
 
-### `npm run eject`
+```
+src/
+├── datos/                    Textos, proyectos, tecnologías e historia
+├── Img/                      Capturas, videos y logos
+├── ComponentesGenerales/     Efectos reutilizables
+├── hooks/
+└── Paginas/PaginaPrincipal/
+    ├── NavegacionEspacial.jsx    El mapa: transiciones, teclado e historial
+    ├── MenuRombos.jsx
+    ├── Compartido/               Contenedor de sección y gestos
+    └── Seccion*/                 Una carpeta por sección, con sus estilos
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Agregar un proyecto
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Añádelo a la lista de `src/datos/proyectos.js`.
+2. Guarda su captura en `src/Img/Mosaico/` con el nombre en minúsculas y con guiones: "MTC MAQ" es `mtc-maq.webp`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Créditos
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+`DitherVeil`, `FoldText` y `ClickSpark` parten de componentes de [React Bits](https://reactbits.dev), adaptados para este sitio.

@@ -1,27 +1,20 @@
-import {
-  useCallback,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { ContextoGeneral } from "./ContextoGeneral";
 import { SeccionContacto } from "./SeccionContacto";
-import { SeccionHabilidades } from "./SeccionHabilidades";
+import { SeccionHistoria } from "./SeccionHistoria";
 import { SeccionPrincipal } from "./SeccionPrincipal";
-import { SeccionLineaDeTiempo } from "./SeccionLineaTiempo";
-import { SeccionProyectosV2 } from "./SeccionProyectosV2";
+import { SeccionProyectos } from "./SeccionProyectos";
+import { SeccionTecnologias } from "./SeccionTecnologias";
 
 const DURACION_TRANSICION = 760;
 
 const ZONAS = [
   { zona: "contacto", etiqueta: "Contacto", Seccion: SeccionContacto },
-  { zona: "tecnologias", etiqueta: "Tecnologías", Seccion: SeccionHabilidades },
+  { zona: "tecnologias", etiqueta: "Tecnologías", Seccion: SeccionTecnologias },
   { zona: "main", etiqueta: "Inicio", Seccion: SeccionPrincipal },
-  { zona: "timeline", etiqueta: "Mi historia", Seccion: SeccionLineaDeTiempo },
-  { zona: "proyectos", etiqueta: "Proyectos", Seccion: SeccionProyectosV2 },
+  { zona: "timeline", etiqueta: "Mi historia", Seccion: SeccionHistoria },
+  { zona: "proyectos", etiqueta: "Proyectos", Seccion: SeccionProyectos },
 ];
 
 const MAPA_SECCIONES = {
@@ -46,18 +39,14 @@ const DESTINOS_TECLADO = {
 };
 
 const normalizarSeccion = (seccion) => {
-  const valor = String(seccion || "main").trim().toLowerCase();
+  const valor = String(seccion || "main")
+    .trim()
+    .toLowerCase();
   return MAPA_SECCIONES[valor] ? valor : "main";
 };
 
-const seccionParaVista = (seccion) =>
-  normalizarSeccion(seccion) === "contacto" ? "Contacto" : normalizarSeccion(seccion);
-
 const seccionDesdeHash = () => {
-  if (typeof window === "undefined") return "main";
-  return normalizarSeccion(
-    decodeURIComponent(window.location.hash.replace(/^#/, "")),
-  );
+  return normalizarSeccion(decodeURIComponent(window.location.hash.replace(/^#/, "")));
 };
 
 const destinoDeSeccion = (seccion, ancho, alto) => {
@@ -69,9 +58,7 @@ const destinoDeSeccion = (seccion, ancho, alto) => {
 };
 
 const suavizar = (progreso) =>
-  progreso < 0.5
-    ? 4 * progreso * progreso * progreso
-    : 1 - Math.pow(-2 * progreso + 2, 3) / 2;
+  progreso < 0.5 ? 4 * progreso * progreso * progreso : 1 - Math.pow(-2 * progreso + 2, 3) / 2;
 
 const Aplicacion = styled.main`
   position: fixed;
@@ -125,31 +112,13 @@ const Zona = styled.div`
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-
-  & > #Contacto,
-  & > #proyectos {
-    margin-left: 0 !important;
-  }
-
-  & > #timeline {
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scrollbar-width: none;
-  }
-
-  & > #timeline::-webkit-scrollbar {
-    display: none;
-  }
 `;
 
 export const NavegacionEspacial = () => {
-  const { setBoolSlider, setSeccionSeleccionada, registrarNavegacion } =
-    useContext(ContextoGeneral);
+  const { setSeccionSeleccionada, registrarNavegacion } = useContext(ContextoGeneral);
   const referenciaVisor = useRef(null);
   const seccionActualRef = useRef(seccionDesdeHash());
   const animacionRef = useRef(null);
-  const animandoRef = useRef(false);
-  const redimensionandoRef = useRef(false);
   const [listo, setListo] = useState(false);
 
   const cancelarAnimacion = useCallback(() => {
@@ -157,7 +126,6 @@ export const NavegacionEspacial = () => {
       cancelAnimationFrame(animacionRef.current);
       animacionRef.current = null;
     }
-    animandoRef.current = false;
   }, []);
 
   const enfocarSeccion = useCallback((seccion) => {
@@ -171,11 +139,7 @@ export const NavegacionEspacial = () => {
       if (!visor) return;
 
       cancelarAnimacion();
-      const destino = destinoDeSeccion(
-        seccion,
-        visor.clientWidth,
-        visor.clientHeight,
-      );
+      const destino = destinoDeSeccion(seccion, visor.clientWidth, visor.clientHeight);
       visor.scrollLeft = destino.izquierda;
       visor.scrollTop = destino.arriba;
     },
@@ -183,43 +147,27 @@ export const NavegacionEspacial = () => {
   );
 
   const irASeccion = useCallback(
-    (
-      seccion,
-      { historial = "push", animar = true, enfocar = true } = {},
-    ) => {
+    (seccion, { historial = "push", animar = true, enfocar = true } = {}) => {
       const visor = referenciaVisor.current;
       if (!visor) return;
 
       const seccionValida = normalizarSeccion(seccion);
       const yaEstaEnSeccion = seccionActualRef.current === seccionValida;
       seccionActualRef.current = seccionValida;
-      setSeccionSeleccionada(seccionParaVista(seccionValida));
-      setBoolSlider(seccionValida === "timeline");
+      setSeccionSeleccionada(seccionValida);
 
       if (historial === "push" && !yaEstaEnSeccion) {
         window.history.pushState({ seccion: seccionValida }, "", `#${seccionValida}`);
       } else if (historial === "replace") {
-        window.history.replaceState(
-          { seccion: seccionValida },
-          "",
-          `#${seccionValida}`,
-        );
+        window.history.replaceState({ seccion: seccionValida }, "", `#${seccionValida}`);
       }
 
-      const destino = destinoDeSeccion(
-        seccionValida,
-        visor.clientWidth,
-        visor.clientHeight,
-      );
+      const destino = destinoDeSeccion(seccionValida, visor.clientWidth, visor.clientHeight);
       cancelarAnimacion();
 
       const desplazamientoHorizontal = destino.izquierda - visor.scrollLeft;
       const desplazamientoVertical = destino.arriba - visor.scrollTop;
-      if (
-        !animar ||
-        (Math.abs(desplazamientoHorizontal) < 1 &&
-          Math.abs(desplazamientoVertical) < 1)
-      ) {
+      if (!animar || (Math.abs(desplazamientoHorizontal) < 1 && Math.abs(desplazamientoVertical) < 1)) {
         visor.scrollLeft = destino.izquierda;
         visor.scrollTop = destino.arriba;
         if (enfocar) enfocarSeccion(seccionValida);
@@ -229,7 +177,6 @@ export const NavegacionEspacial = () => {
       const inicioHorizontal = visor.scrollLeft;
       const inicioVertical = visor.scrollTop;
       const inicio = performance.now();
-      animandoRef.current = true;
 
       const animarPaso = (ahora) => {
         const progreso = Math.min(1, (ahora - inicio) / DURACION_TRANSICION);
@@ -244,7 +191,6 @@ export const NavegacionEspacial = () => {
         }
 
         animacionRef.current = null;
-        animandoRef.current = false;
         visor.scrollLeft = destino.izquierda;
         visor.scrollTop = destino.arriba;
         if (enfocar) enfocarSeccion(seccionValida);
@@ -252,24 +198,19 @@ export const NavegacionEspacial = () => {
 
       animacionRef.current = requestAnimationFrame(animarPaso);
     },
-    [cancelarAnimacion, enfocarSeccion, setBoolSlider, setSeccionSeleccionada],
+    [cancelarAnimacion, enfocarSeccion, setSeccionSeleccionada],
   );
 
   useLayoutEffect(() => {
     const seccionInicial = seccionDesdeHash();
     seccionActualRef.current = seccionInicial;
-    setSeccionSeleccionada(seccionParaVista(seccionInicial));
-    setBoolSlider(seccionInicial === "timeline");
-    window.history.replaceState(
-      { seccion: seccionInicial },
-      "",
-      `#${seccionInicial}`,
-    );
+    setSeccionSeleccionada(seccionInicial);
+    window.history.replaceState({ seccion: seccionInicial }, "", `#${seccionInicial}`);
     posicionarSinAnimacion(seccionInicial);
     setListo(true);
 
     return cancelarAnimacion;
-  }, [cancelarAnimacion, posicionarSinAnimacion, setBoolSlider, setSeccionSeleccionada]);
+  }, [cancelarAnimacion, posicionarSinAnimacion, setSeccionSeleccionada]);
 
   useEffect(() => {
     const visor = referenciaVisor.current;
@@ -278,7 +219,6 @@ export const NavegacionEspacial = () => {
     let cuadroPendiente = null;
     const conservarSeccion = () => {
       const seccion = seccionActualRef.current;
-      redimensionandoRef.current = true;
 
       cancelAnimationFrame(cuadroPendiente);
 
@@ -286,7 +226,6 @@ export const NavegacionEspacial = () => {
         posicionarSinAnimacion(seccion);
         cuadroPendiente = requestAnimationFrame(() => {
           posicionarSinAnimacion(seccion);
-          redimensionandoRef.current = false;
         });
       });
     };
@@ -348,13 +287,7 @@ export const NavegacionEspacial = () => {
       >
         <Lienzo>
           {ZONAS.map(({ zona, etiqueta, Seccion }) => (
-            <Zona
-              key={zona}
-              $zona={zona}
-              data-seccion={zona}
-              tabIndex="-1"
-              aria-label={etiqueta}
-            >
+            <Zona key={zona} $zona={zona} data-seccion={zona} tabIndex="-1" aria-label={etiqueta}>
               <Seccion />
             </Zona>
           ))}

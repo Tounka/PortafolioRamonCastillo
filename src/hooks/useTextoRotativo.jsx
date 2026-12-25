@@ -17,23 +17,13 @@ export const useTextoRotativo = (textos, intervalo = 30000) => {
     // Durante la salida no se programa nada: el avance lo dispara la animación.
     if (fase !== "in") return undefined;
 
-    const reduceMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-    temporizadorRef.current = window.setTimeout(() => {
-      if (reduceMotion) {
-        setIndice(actual => (actual + 1) % total);
-        return;
-      }
-      setFase("out");
-    }, intervalo);
+    temporizadorRef.current = window.setTimeout(() => setFase("out"), intervalo);
 
     return () => window.clearTimeout(temporizadorRef.current);
   }, [indice, fase, intervalo, total]);
 
   const alTerminarSalida = useCallback(() => {
-    setIndice(actual => (actual + 1) % total);
+    setIndice((actual) => (actual + 1) % total);
     setFase("in");
   }, [total]);
 

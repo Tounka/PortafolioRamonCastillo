@@ -1,31 +1,31 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 
 const easings = {
-  linear: t => t,
-  'ease-in': t => t * t,
-  'ease-in-out': t => (t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t),
-  'ease-out': t => t * (2 - t)
+  linear: (t) => t,
+  "ease-in": (t) => t * t,
+  "ease-in-out": (t) => (t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t),
+  "ease-out": (t) => t * (2 - t),
 };
 
 // Capa global: un canvas fijo sobre toda la ventana que dibuja chispas en cada click,
 // sin importar la sección o el modal donde ocurra.
 const ClickSpark = ({
-  sparkColor = '#fcb71c',
+  sparkColor = "#fcb71c",
   sparkSize = 10,
   sparkRadius = 18,
   sparkCount = 8,
   duration = 400,
-  easing = 'ease-out',
+  easing = "ease-out",
   extraScale = 1.0,
-  children
+  children,
 }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const easeFunc = easings[easing] || easings['ease-out'];
+    const ctx = canvas.getContext("2d");
+    const easeFunc = easings[easing] || easings["ease-out"];
 
     let sparks = [];
     let animationId = null;
@@ -37,10 +37,10 @@ const ClickSpark = ({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const draw = timestamp => {
+    const draw = (timestamp) => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-      sparks = sparks.filter(spark => {
+      sparks = sparks.filter((spark) => {
         const elapsed = timestamp - spark.startTime;
         if (elapsed >= duration) return false;
 
@@ -65,7 +65,7 @@ const ClickSpark = ({
       animationId = sparks.length ? requestAnimationFrame(draw) : null;
     };
 
-    const handleClick = e => {
+    const handleClick = (e) => {
       // Los clicks generados por teclado llegan con coordenadas 0,0
       if (e.detail === 0) return;
 
@@ -75,7 +75,7 @@ const ClickSpark = ({
           x: e.clientX,
           y: e.clientY,
           angle: (2 * Math.PI * i) / sparkCount,
-          startTime: now
+          startTime: now,
         });
       }
 
@@ -83,13 +83,13 @@ const ClickSpark = ({
     };
 
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener("resize", resizeCanvas);
     // Fase de captura para que un stopPropagation en algún componente no bloquee el efecto
-    window.addEventListener('click', handleClick, true);
+    window.addEventListener("click", handleClick, true);
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      window.removeEventListener('click', handleClick, true);
+      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("click", handleClick, true);
       if (animationId !== null) cancelAnimationFrame(animationId);
     };
   }, [sparkColor, sparkSize, sparkRadius, sparkCount, duration, easing, extraScale]);
@@ -100,14 +100,14 @@ const ClickSpark = ({
         ref={canvasRef}
         aria-hidden="true"
         style={{
-          position: 'fixed',
+          position: "fixed",
           inset: 0,
-          width: '100vw',
-          height: '100vh',
-          display: 'block',
-          userSelect: 'none',
-          pointerEvents: 'none',
-          zIndex: 9999
+          width: "100vw",
+          height: "100vh",
+          display: "block",
+          userSelect: "none",
+          pointerEvents: "none",
+          zIndex: 9999,
         }}
       />
       {children}

@@ -1,0 +1,247 @@
+/* Mi historia: grafo de ramas de Git */
+
+.vista .his img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vista .his img.logo {
+  object-fit: contain;
+}
+.vista .per {
+  color: var(--yl);
+  font-size: 15px;
+}
+.vista .his {
+  --c: var(--y);
+  display: grid;
+  grid-template-rows: auto 37dvh 1fr;
+  padding: 5dvh 5vw 4dvh 130px;
+  background: #08090c;
+  touch-action: pan-y;
+}
+.vista .his .cmd {
+  margin: 0 0 1dvh;
+  font-family: var(--mono);
+  font-size: clamp(15px, 1.4vw, 20px);
+}
+.vista .his .cmd b {
+  font-weight: 400;
+}
+.vista .his .cmd b::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: var(--c);
+  animation: vista-parpadea 1s steps(2) infinite;
+}
+.vista .grafo {
+  overflow: hidden;
+  min-width: 0;
+}
+.vista .grafo svg {
+  height: 100%;
+  width: auto;
+  overflow: visible;
+  font-size: 16px;
+}
+.vista .grafo path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vista .grafo .r {
+  cursor: pointer;
+  opacity: 0.42;
+  transition: opacity 0.3s;
+}
+.vista .grafo .r:hover {
+  opacity: 0.8;
+}
+.vista .grafo .r.on {
+  opacity: 1;
+}
+.vista .grafo .toca {
+  stroke: transparent;
+  stroke-width: 30;
+}
+.vista .grafo .linea {
+  stroke-dasharray: 1;
+  animation: vista-traza 1.1s var(--suave) backwards;
+  animation-delay: calc(var(--k) * 260ms);
+}
+.vista .grafo .on .linea {
+  stroke-width: 5;
+}
+.vista .grafo .on .pulso {
+  opacity: 1;
+  stroke: #fff;
+  stroke-width: 5;
+  animation: vista-corre 2.6s linear infinite;
+}
+.vista .grafo rect {
+  fill: #08090c;
+  stroke: var(--c);
+  stroke-width: 3;
+  transition: fill 0.25s;
+}
+.vista .grafo .on rect {
+  fill: var(--c);
+}
+.vista .grafo circle {
+  fill: var(--c);
+}
+.vista .grafo text {
+  fill: var(--w);
+  paint-order: stroke;
+  stroke: #08090c;
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  font: 15px var(--mono);
+}
+.vista .grafo .on text {
+  fill: var(--c);
+}
+.vista .grafo .eje {
+  fill: #8f8b81;
+  font:
+    14px Poppins,
+    sans-serif;
+}
+.vista .det {
+  display: grid;
+  grid-template-columns: auto 1fr 27vw;
+  align-items: center;
+  gap: 3.4vw;
+  min-height: 0;
+}
+.vista .anio {
+  display: flex;
+  font: 400 clamp(90px, 12.4vw, 200px)/1 var(--disp);
+  color: var(--y);
+}
+.vista .anio i {
+  height: 1em;
+  overflow: hidden;
+}
+.vista .anio span {
+  display: block;
+  transition: transform 0.8s var(--suave);
+}
+.vista .anio i:nth-child(3) span {
+  transition-delay: 60ms;
+}
+.vista .anio i:nth-child(4) span {
+  transition-delay: 120ms;
+}
+.vista .anio em {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+.vista .his article > * {
+  animation: vista-entra 0.5s var(--suave) backwards;
+}
+.vista .his article > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.vista .his article > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.vista .his article h2 {
+  font-size: clamp(28px, 3vw, 46px);
+}
+.vista .his article p {
+  margin-top: 8px;
+  line-height: 1.6;
+  max-width: 46ch;
+}
+.vista .his .det .img {
+  height: min(34dvh, 19vw);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.vista .his .det .img img {
+  animation: vista-entra 0.55s var(--suave);
+}
+.vista .his .det img.logo {
+  padding: 8%;
+}
+.vista .his nav {
+  position: absolute;
+  right: 5vw;
+  top: 4dvh;
+  display: flex;
+  gap: 10px;
+}
+.vista .his nav button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: var(--s2);
+  font-size: 18px;
+}
+.vista .his nav button:hover {
+  background: #2a2e36;
+}
+.vista .his nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@keyframes vista-parpadea {
+  50% {
+    opacity: 0;
+  }
+}
+@media (max-width: 768px) {
+  .vista .his {
+    padding: 92px 18px 18px;
+    grid-template-rows: auto 27dvh 1fr;
+  }
+  .vista .his .cmd {
+    font-size: 14px;
+  }
+  .vista .his .cmd span {
+    display: none;
+  }
+  .vista .his nav {
+    top: 20px;
+    right: 18px;
+  }
+  .vista .his nav button {
+    width: 48px;
+    height: 48px;
+  }
+  .vista .grafo {
+    margin: 0 -18px;
+    padding-left: 18px;
+  }
+  .vista .det {
+    grid-template: auto auto 1fr / 1fr;
+    gap: 10px;
+    align-content: start;
+    align-items: start;
+  }
+  .vista .anio {
+    font-size: min(25vw, 13dvh);
+  }
+  .vista .his article h2 {
+    font-size: 27px;
+  }
+  .vista .his article p {
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .vista .his .det .img {
+    height: 100%;
+    max-height: 24dvh;
+    min-height: 0;
+  }
+}

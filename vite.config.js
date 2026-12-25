@@ -1,12 +1,9 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
-// https://vitejs.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/PortafolioRamonCastillo/' : '/',
-  server: {
-    port: 3001,
-    open: true
-  }
-}))
+  /* GitHub Pages publica el sitio dentro de una carpeta con el nombre del repositorio. */
+  base: command === "build" ? "/PortafolioRamonCastillo/" : "/",
+  server: { port: 3001, open: true },
+}));

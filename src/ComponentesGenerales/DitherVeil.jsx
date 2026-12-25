@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { Renderer, Program, Mesh, Triangle, Texture, RenderTarget } from 'ogl';
+import { useEffect, useRef } from "react";
+import { Renderer, Program, Mesh, Triangle, Texture, RenderTarget } from "ogl";
 
-import './DitherVeil.css';
+import "./DitherVeil.css";
 
-const DEFAULT_SRC = 'https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop';
+const DEFAULT_SRC =
+  "https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop";
 
 const ORDERED = { bayer: 0, noise: 1, lines: 2 };
 
@@ -14,14 +15,14 @@ const KERNELS = {
     [-1, 1, 1 / 8],
     [0, 1, 1 / 8],
     [1, 1, 1 / 8],
-    [0, 2, 1 / 8]
+    [0, 2, 1 / 8],
   ],
   floyd: [
     [1, 0, 7 / 16],
     [-1, 1, 3 / 16],
     [0, 1, 5 / 16],
-    [1, 1, 1 / 16]
-  ]
+    [1, 1, 1 / 16],
+  ],
 };
 
 const MASK_SCALE = 0.5;
@@ -30,9 +31,9 @@ const BURST_SECONDS = 1.2;
 const HOLD = 1.6;
 const INTRO_MS = 1100;
 
-const hexToRgb = hex => {
-  let h = String(hex || '').replace('#', '');
-  if (h.length === 3) h = h.replace(/./g, c => c + c);
+const hexToRgb = (hex) => {
+  let h = String(hex || "").replace("#", "");
+  if (h.length === 3) h = h.replace(/./g, (c) => c + c);
   const n = parseInt(h.slice(0, 6), 16);
   return Number.isNaN(n) ? [0, 0, 0] : [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
@@ -45,7 +46,7 @@ const fitScale = (w, h, iw, ih, contain) => {
 
 const wanderAt = (t, w, h) => [
   w * (0.5 + 0.33 * Math.sin(t * 0.53) + 0.08 * Math.sin(t * 1.31 + 0.6)),
-  h * (0.5 + 0.28 * Math.sin(t * 0.71 + 1.1) + 0.07 * Math.cos(t * 1.57))
+  h * (0.5 + 0.28 * Math.sin(t * 0.71 + 1.1) + 0.07 * Math.cos(t * 1.57)),
 ];
 
 const measureEdge = (context, image) => {
@@ -112,7 +113,7 @@ const getBlueNoise = () => {
     return seed / 2147483647;
   };
   const initial = Math.round(n * 0.1);
-  for (let placed = 0; placed < initial; ) {
+  for (let placed = 0; placed < initial;) {
     const i = Math.floor(random() * n);
     if (on[i]) continue;
     on[i] = 1;
@@ -378,26 +379,26 @@ void main() {
 
 const DitherVeil = ({
   src = DEFAULT_SRC,
-  fit = 'contain',
-  pattern = 'floyd',
+  fit = "contain",
+  pattern = "floyd",
   pixelSize = 2,
   levels = 2,
-  palette = 'duotone',
-  inkColor = '#120f17',
-  paperColor = '#f4f1ea',
+  palette = "duotone",
+  inkColor = "#120f17",
+  paperColor = "#f4f1ea",
   contrast = 1.15,
   brightness = 0,
   revealRadius = 200,
   softness = 0.6,
   linger = 1,
-  rimColor = '#a78bfa',
+  rimColor = "#a78bfa",
   rim = 0,
   reverse = false,
   wander = false,
   clickBurst = true,
   transparent = false,
-  className = '',
-  style
+  className = "",
+  style,
 }) => {
   const containerRef = useRef(null);
   const settingsRef = useRef(null);
@@ -422,7 +423,7 @@ const DitherVeil = ({
       reverse,
       wander,
       clickBurst,
-      transparent
+      transparent,
     };
     wakeRef.current();
   });
@@ -431,20 +432,19 @@ const DitherVeil = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const renderer = new Renderer({
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: !!transparent,
-      antialias: false
+      antialias: false,
     });
     const gl = renderer.gl;
     const canvas = gl.canvas;
-    canvas.style.display = 'block';
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
+    canvas.style.display = "block";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
     container.appendChild(canvas);
 
-    const floatMask = renderer.isWebgl2 && !!renderer.getExtension('EXT_color_buffer_float');
+    const floatMask = renderer.isWebgl2 && !!renderer.getExtension("EXT_color_buffer_float");
     const geometry = new Triangle(gl);
 
     const dataTexture = () =>
@@ -455,7 +455,7 @@ const DitherVeil = ({
         generateMipmaps: false,
         flipY: false,
         minFilter: gl.NEAREST,
-        magFilter: gl.NEAREST
+        magFilter: gl.NEAREST,
       });
     const imageTexture = new Texture(gl, { minFilter: gl.LINEAR_MIPMAP_LINEAR, magFilter: gl.LINEAR });
     const noiseTexture = dataTexture();
@@ -469,9 +469,9 @@ const DitherVeil = ({
         type: floatMask ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE,
         internalFormat: floatMask ? gl.RGBA16F : gl.RGBA,
         minFilter: gl.LINEAR,
-        magFilter: gl.LINEAR
+        magFilter: gl.LINEAR,
       });
-    const destroyMask = target => {
+    const destroyMask = (target) => {
       gl.deleteFramebuffer(target.buffer);
       gl.deleteTexture(target.texture.texture);
     };
@@ -486,7 +486,7 @@ const DitherVeil = ({
       uSoftness: { value: 0.5 },
       uStrength: { value: 0 },
       uFade: { value: 1 },
-      uHold: { value: HOLD }
+      uHold: { value: HOLD },
     };
     const viewUniforms = {
       tImage: { value: imageTexture },
@@ -514,19 +514,19 @@ const DitherVeil = ({
       uSize: { value: [1, 1] },
       uBursts: { value: Array.from({ length: MAX_BURSTS * 4 }, () => 0) },
       uBurstWidth: { value: 60 },
-      uTransparent: { value: transparent ? 1 : 0 }
+      uTransparent: { value: transparent ? 1 : 0 },
     };
     const program = (fragment, uniforms) =>
       new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false });
     const maskMesh = new Mesh(gl, { geometry, program: program(maskFragment, maskUniforms) });
     const viewMesh = new Mesh(gl, { geometry, program: program(viewFragment, viewUniforms) });
 
-    const sampler = document.createElement('canvas');
-    const samplerContext = sampler.getContext('2d', { willReadFrequently: true });
+    const sampler = document.createElement("canvas");
+    const samplerContext = sampler.getContext("2d", { willReadFrequently: true });
 
     let image = null;
     let introStart = 0;
-    let diffusedKey = '';
+    let diffusedKey = "";
     let diffusionBlocked = false;
     let width = 1;
     let height = 1;
@@ -573,8 +573,8 @@ const DitherVeil = ({
         cols,
         rows,
         canvas.width,
-        canvas.height
-      ].join('|');
+        canvas.height,
+      ].join("|");
       if (key === diffusedKey) return;
       diffusedKey = key;
       const [cx, cy] = viewUniforms.uCover.value;
@@ -583,7 +583,7 @@ const DitherVeil = ({
       sampler.width = cols;
       sampler.height = rows;
       samplerContext.imageSmoothingEnabled = true;
-      samplerContext.imageSmoothingQuality = 'high';
+      samplerContext.imageSmoothingQuality = "high";
       const [mr, mg, mb] = viewUniforms.uMatte.value;
       samplerContext.fillStyle = `rgb(${mr * 255}, ${mg * 255}, ${mb * 255})`;
       samplerContext.fillRect(0, 0, cols, rows);
@@ -605,25 +605,34 @@ const DitherVeil = ({
           ((x0 - sx) / sw) * cols,
           ((y0 - sy) / sh) * rows,
           ((x1 - x0) / sw) * cols,
-          ((y1 - y0) / sh) * rows
+          ((y1 - y0) / sh) * rows,
         );
       }
-      const grade = v => Math.pow(Math.min(1, Math.max(0, (v - 0.5) * s.contrast + 0.5 + s.brightness)), 1.6);
+      const grade = (v) =>
+        Math.pow(Math.min(1, Math.max(0, (v - 0.5) * s.contrast + 0.5 + s.brightness)), 1.6);
       const pixels = samplerContext.getImageData(0, 0, cols, rows).data;
-      diffusedTexture.image = diffuse(pixels, cols, rows, KERNELS[s.pattern], s.levels, s.palette === 'rgb', grade);
+      diffusedTexture.image = diffuse(
+        pixels,
+        cols,
+        rows,
+        KERNELS[s.pattern],
+        s.levels,
+        s.palette === "rgb",
+        grade,
+      );
       diffusedTexture.width = cols;
       diffusedTexture.height = rows;
       diffusedTexture.needsUpdate = true;
     };
 
-    const frame = now => {
+    const frame = (now) => {
       raf = 0;
       const s = settingsRef.current;
       if (!s) return;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
 
-      const wanderOn = s.wander && !reducedMotion;
+      const wanderOn = s.wander;
       let targetX = pointer.x;
       let targetY = pointer.y;
       if (!pointer.inside && wanderOn) {
@@ -656,7 +665,8 @@ const DitherVeil = ({
       bursts.forEach((b, i) => {
         const k = Math.max(0, (now - b.start) / 1000 / BURST_SECONDS);
         const reach =
-          Math.hypot(Math.max(b.x, width - b.x), Math.max(b.y, height - b.y)) + viewUniforms.uBurstWidth.value;
+          Math.hypot(Math.max(b.x, width - b.x), Math.max(b.y, height - b.y)) +
+          viewUniforms.uBurstWidth.value;
         burstData[i * 4] = b.x;
         burstData[i * 4 + 1] = b.y;
         burstData[i * 4 + 2] = reach * Math.sin((k * Math.PI) / 2);
@@ -687,7 +697,7 @@ const DitherVeil = ({
           canvas.height,
           image.naturalWidth,
           image.naturalHeight,
-          s.fit === 'contain'
+          s.fit === "contain",
         );
       }
       let patternIndex = ORDERED[s.pattern] ?? 0;
@@ -714,7 +724,7 @@ const DitherVeil = ({
       viewUniforms.uCell.value = cell;
       viewUniforms.uLod.value = Math.log2(Math.max(cell * texelsPerPixel, 1));
       viewUniforms.uPattern.value = patternIndex;
-      viewUniforms.uPalette.value = s.palette === 'rgb' ? 1 : 0;
+      viewUniforms.uPalette.value = s.palette === "rgb" ? 1 : 0;
       viewUniforms.uLevels.value = Math.max(2, Math.round(s.levels));
       viewUniforms.uInk.value = hexToRgb(s.inkColor);
       viewUniforms.uPaper.value = hexToRgb(s.paperColor);
@@ -729,7 +739,12 @@ const DitherVeil = ({
       renderer.render({ scene: viewMesh });
 
       const busy =
-        pointer.inside || wanderOn || presence > 0.002 || bursts.length > 0 || now < trailUntil || (image && intro < 1);
+        pointer.inside ||
+        wanderOn ||
+        presence > 0.002 ||
+        bursts.length > 0 ||
+        now < trailUntil ||
+        (image && intro < 1);
       if (busy && visible) raf = requestAnimationFrame(frame);
     };
 
@@ -741,8 +756,8 @@ const DitherVeil = ({
     wakeRef.current = wake;
 
     const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.decoding = 'async';
+    img.crossOrigin = "anonymous";
+    img.decoding = "async";
     img.onload = () => {
       image = img;
       imageTexture.image = img;
@@ -758,13 +773,13 @@ const DitherVeil = ({
     };
     img.src = src;
 
-    const locate = e => {
+    const locate = (e) => {
       const rect = container.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.placed = true;
     };
-    const onMove = e => {
+    const onMove = (e) => {
       locate(e);
       if (!pointer.inside) {
         pointer.inside = true;
@@ -776,17 +791,17 @@ const DitherVeil = ({
       pointer.inside = false;
       wake();
     };
-    const onDown = e => {
+    const onDown = (e) => {
       onMove(e);
-      if (!settingsRef.current?.clickBurst || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (!settingsRef.current?.clickBurst || (e.pointerType === "mouse" && e.button !== 0)) return;
       bursts.push({ x: pointer.x, y: pointer.y, start: performance.now() });
       if (bursts.length > MAX_BURSTS) bursts.shift();
     };
-    container.addEventListener('pointermove', onMove, { passive: true });
-    container.addEventListener('pointerenter', onMove, { passive: true });
-    container.addEventListener('pointerdown', onDown, { passive: true });
-    container.addEventListener('pointerleave', onLeave, { passive: true });
-    container.addEventListener('pointercancel', onLeave, { passive: true });
+    container.addEventListener("pointermove", onMove, { passive: true });
+    container.addEventListener("pointerenter", onMove, { passive: true });
+    container.addEventListener("pointerdown", onDown, { passive: true });
+    container.addEventListener("pointerleave", onLeave, { passive: true });
+    container.addEventListener("pointercancel", onLeave, { passive: true });
 
     const resizeObserver = new ResizeObserver(() => {
       layout();
@@ -808,12 +823,12 @@ const DitherVeil = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       img.onload = null;
-      container.removeEventListener('pointermove', onMove);
-      container.removeEventListener('pointerenter', onMove);
-      container.removeEventListener('pointerdown', onDown);
-      container.removeEventListener('pointerleave', onLeave);
-      container.removeEventListener('pointercancel', onLeave);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      container.removeEventListener("pointermove", onMove);
+      container.removeEventListener("pointerenter", onMove);
+      container.removeEventListener("pointerdown", onDown);
+      container.removeEventListener("pointerleave", onLeave);
+      container.removeEventListener("pointercancel", onLeave);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
   }, [src, transparent]);

@@ -1,15 +1,13 @@
-import { CuadradoContenedor } from "../Componentes";
+import { useEffect, useState } from "react";
+import { MenuRombos } from "../MenuRombos";
 import styled from "styled-components";
-import { ImgPicture } from "../../Img";
-import img from "../../../Img/bgPrincipal.jpg";
-import imgWebp from "../../../Img/bgPrincipal.webp";
-import retrato from "../../../Img/ramonPizarra.png";
-import retratoWebp from "../../../Img/ramonPizarra.webp";
+import fondo from "../../../Img/bgPrincipal.webp";
+import retrato from "../../../Img/ramonPizarra.webp";
 import FoldText from "../../../ComponentesGenerales/FoldText";
 import { useTextoRotativo } from "../../../hooks/useTextoRotativo";
 import DitherVeil from "../../../ComponentesGenerales/DitherVeil";
 
-const ContenedorPrincipal = styled.div`
+const Contenedor = styled.div`
   --yellow: #fcb71c;
   --yellow-light: #ffe08a;
   --white: #fffaf0;
@@ -32,7 +30,7 @@ const ContenedorPrincipal = styled.div`
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: rgba(3, 5, 8, .72);
+    background: rgba(3, 5, 8, 0.72);
   }
 
   &::after {
@@ -41,18 +39,17 @@ const ContenedorPrincipal = styled.div`
     inset: -8%;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(
-      circle at center,
-      rgba(255, 180, 0, .05),
-      transparent 45%
-    );
+    background: radial-gradient(circle at center, rgba(255, 180, 0, 0.05), transparent 45%);
   }
+`;
 
-  > div:first-child {
-    width: 100%;
-    height: 100%;
-    z-index: 0 !important;
-  }
+const Fondo = styled.img`
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 `;
 
 const Escenario = styled.div`
@@ -77,12 +74,27 @@ const Escenario = styled.div`
   }
 
   @media (max-width: 680px) {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: clamp(0.75rem, 1.5vh, 1.5rem) 1rem;
-    overflow: hidden;
+    display: block;
+    padding: 0;
+  }
+`;
+
+/* En celular la foto se apoya sobre el menú, encuadrada hasta los brazos. */
+const RetratoMovil = styled.figure`
+  position: absolute;
+  z-index: 3;
+  top: 8dvh;
+  left: 50%;
+  width: 43dvh;
+  height: 40.6dvh;
+  margin: 0;
+  overflow: hidden;
+  transform: translateX(-50%);
+
+  img {
+    display: block;
+    height: 68.6dvh;
+    max-width: none;
   }
 `;
 
@@ -104,10 +116,31 @@ const ColumnaIzquierda = styled.div`
   }
 
   @media (max-width: 680px) {
+    position: absolute;
+    top: 48.4dvh;
+    right: 14px;
+    bottom: 8px;
+    left: 14px;
     align-items: center;
-    width: 100%;
+    width: auto;
     height: auto;
-    padding: 0;
+    padding: 22px 0 0;
+    border-radius: 6px;
+    background: linear-gradient(rgba(12, 13, 17, 0.9), rgba(12, 13, 17, 0.5) 55%, rgba(12, 13, 17, 0.16));
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    /* Borde de pizarra que se pierde hacia abajo */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1.5px solid rgba(255, 250, 240, 0.75);
+      border-radius: 2px;
+      -webkit-mask: linear-gradient(#000 20%, transparent 95%);
+      mask: linear-gradient(#000 20%, transparent 95%);
+      pointer-events: none;
+    }
   }
 `;
 
@@ -128,7 +161,7 @@ const ContenedorMenuYTitulo = styled.div`
   }
 
   @media (max-width: 680px) {
-    --controlador-size: min(340px, 82vw, 42vh);
+    --controlador-size: min(86vw, 41dvh);
   }
 `;
 
@@ -163,7 +196,7 @@ const BloqueTitulo = styled.header`
   .fold-text {
     font-family: "Paytone One", sans-serif;
     line-height: 1;
-    letter-spacing: clamp(.05em, .4vw, .18em);
+    letter-spacing: clamp(0.05em, 0.4vw, 0.18em);
     text-align: center;
     white-space: nowrap;
   }
@@ -173,7 +206,7 @@ const BloqueTitulo = styled.header`
     margin-bottom: clamp(0.25rem, 1vh, 0.75rem);
 
     .fold-text {
-      letter-spacing: clamp(.04em, .3vw, .12em);
+      letter-spacing: clamp(0.04em, 0.3vw, 0.12em);
     }
   }
 
@@ -182,7 +215,7 @@ const BloqueTitulo = styled.header`
     margin-bottom: clamp(0.2rem, 0.8vh, 0.5rem);
 
     .fold-text {
-      letter-spacing: clamp(.03em, .25vw, .08em);
+      letter-spacing: clamp(0.03em, 0.25vw, 0.08em);
     }
   }
 `;
@@ -217,11 +250,7 @@ const BloqueRetrato = styled.figure`
     width: min(85%, 440px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(
-      circle at center,
-      rgba(252, 183, 28, .18),
-      transparent 68%
-    );
+    background: radial-gradient(circle at center, rgba(252, 183, 28, 0.18), transparent 68%);
     filter: blur(8px);
     pointer-events: none;
   }
@@ -233,7 +262,7 @@ const BloqueRetrato = styled.figure`
     aspect-ratio: 688 / 1100;
     width: auto;
     max-width: min(100%, 640px);
-    filter: drop-shadow(0 18px 38px rgba(0, 0, 0, .65));
+    filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.65));
     pointer-events: auto;
     touch-action: pan-y;
   }
@@ -260,32 +289,33 @@ const BloqueRetrato = styled.figure`
       width: auto;
       max-width: none;
       transform: translateX(12%);
-      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, .75));
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
     }
-  }
-
-  @media (max-width: 680px) {
-    display: none !important;
   }
 `;
 
 const TEXTOS_TITULO = ["PORTAFOLIO", "RAMÓN CASTILLO"];
 const INTERVALO_TITULO = 30000;
 
+const CONSULTA_MOVIL = "(max-width: 680px)";
+const useEsMovil = () => {
+  const [esMovil, setEsMovil] = useState(() => window.matchMedia(CONSULTA_MOVIL).matches);
+  useEffect(() => {
+    const consulta = window.matchMedia(CONSULTA_MOVIL);
+    const actualizar = () => setEsMovil(consulta.matches);
+    consulta.addEventListener("change", actualizar);
+    return () => consulta.removeEventListener("change", actualizar);
+  }, []);
+  return esMovil;
+};
+
 export const SeccionPrincipalUx = () => {
-  const { texto, fase, alTerminarSalida } = useTextoRotativo(
-    TEXTOS_TITULO,
-    INTERVALO_TITULO
-  );
+  const esMovil = useEsMovil();
+  const { texto, fase, alTerminarSalida } = useTextoRotativo(TEXTOS_TITULO, INTERVALO_TITULO);
 
   return (
-    <ContenedorPrincipal>
-      <ImgPicture
-        src={img}
-        srcWebp={imgWebp}
-        bg={true}
-        alt="Imagen de fondo principal"
-      />
+    <Contenedor>
+      <Fondo src={fondo} alt="" fetchpriority="high" />
 
       <Escenario>
         <ColumnaIzquierda>
@@ -305,7 +335,7 @@ export const SeccionPrincipalUx = () => {
                   ease="power3.out"
                   perspective={700}
                   creaseShading={0.55}
-                  fontSize="clamp(1.4rem, 4.8vw, 4.2rem)"
+                  fontSize={esMovil ? "min(7.4vw, 4.1dvh)" : "clamp(1.4rem, 4.8vw, 4.2rem)"}
                   fontWeight={400}
                   color="#fffaf0"
                 />
@@ -313,30 +343,36 @@ export const SeccionPrincipalUx = () => {
             </BloqueTitulo>
 
             <BloqueMenu>
-              <CuadradoContenedor />
+              <MenuRombos />
             </BloqueMenu>
           </ContenedorMenuYTitulo>
         </ColumnaIzquierda>
 
-        <BloqueRetrato>
-          <div className="dither-wrapper">
-            <DitherVeil
-              src={retratoWebp || retrato}
-              fit="contain"
-              pattern="floyd"
-              pixelSize={2}
-              inkColor="#120f17"
-              paperColor="#f4f1ea"
-              revealRadius={200}
-              softness={0.6}
-              linger={1}
-              clickBurst={true}
-              reverse={true}
-              transparent={true}
-            />
-          </div>
-        </BloqueRetrato>
+        {esMovil ? (
+          <RetratoMovil>
+            <img src={retrato} alt="Ramón Castillo" />
+          </RetratoMovil>
+        ) : (
+          <BloqueRetrato>
+            <div className="dither-wrapper">
+              <DitherVeil
+                src={retrato}
+                fit="contain"
+                pattern="floyd"
+                pixelSize={2}
+                inkColor="#120f17"
+                paperColor="#f4f1ea"
+                revealRadius={200}
+                softness={0.6}
+                linger={1}
+                clickBurst={true}
+                reverse={true}
+                transparent={true}
+              />
+            </div>
+          </BloqueRetrato>
+        )}
       </Escenario>
-    </ContenedorPrincipal>
+    </Contenedor>
   );
 };

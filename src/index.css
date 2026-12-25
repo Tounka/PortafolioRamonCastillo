@@ -1,21 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Paytone+One&display=swap");
-
-html, #root, body, .App{
-  height: 100%;
-  width: 100%;
-  margin: 0;
-
-  font-family: 'Poppins', sans-serif;
-  overflow: hidden;
-}
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=JetBrains+Mono&family=Paytone+One&display=swap");
 
 @font-face {
-  font-family: 'Poppins';
-  src: url('./Fuentes/Poppins-Medium.ttf') format('truetype');
+  font-family: "Poppins";
+  src: url("./Fuentes/Poppins-Medium.ttf") format("truetype");
   font-display: swap;
 }
 
-:root{
-  --AmarilloEspecial:  #FCB71C;
-  --RojoNegativo:  #cd1414;
+:root {
+  --AmarilloEspecial: #fcb71c;
+}
+
+html {
+  box-sizing: border-box;
+  background-color: black;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html,
+body,
+#root,
+.App {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
 }
